@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacto | Distribuidora Sotsan S.A.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+header{position:relative;z-index:5;overflow:hidden;padding:24px 20px 30px;text-align:center;background:linear-gradient(135deg,#fff25d 0%,#ffd600 31%,#ff6b35 32%,#ff6b35 39%,#1f1f4d 40%,#1f1f4d 48%,#00a6a6 49%,#00a6a6 57%,#ffd600 58%,#fff176 100%);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 26%,rgba(255,255,255,.42) 0 8px,transparent 9px),radial-gradient(circle at 86% 30%,rgba(255,255,255,.34) 0 7px,transparent 8px),radial-gradient(circle at 24% 78%,rgba(255,255,255,.3) 0 6px,transparent 7px),radial-gradient(circle at 74% 76%,rgba(255,255,255,.32) 0 8px,transparent 9px);opacity:.85}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#1f1f4d,#e53935)}
+.brand-lockup{position:relative;z-index:2;width:min(790px,100%);margin:auto;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.86);border:2px solid rgba(31,31,77,.16);border-radius:8px;padding:14px 18px;box-shadow:0 16px 36px rgba(31,31,77,.2)}
+.brand-logo{max-width:210px;width:38%;min-width:150px;height:auto;display:block}
+.brand-text{text-align:left}
+.brand-text h1{font-size:clamp(1.55rem,4vw,2.35rem);margin-bottom:6px;color:#161616}
+.brand-text p{font-size:1.02rem;font-weight:bold;color:#c62828}
+.header-tools{position:absolute;inset:0;z-index:1;pointer-events:none}
+.header-tools img{position:absolute;width:78px;aspect-ratio:1/1;object-fit:contain;background:transparent;border:0;padding:0;filter:drop-shadow(0 12px 18px rgba(31,31,77,.28))}
+.header-tools img:nth-child(1){left:7%;top:16%;transform:rotate(-12deg)}
+.header-tools img:nth-child(2){left:20%;bottom:10%;transform:rotate(10deg)}
+.header-tools img:nth-child(3){right:19%;top:12%;transform:rotate(9deg)}
+.header-tools img:nth-child(4){right:7%;bottom:13%;transform:rotate(-8deg)}
+nav{background:#1f1f4d;padding:14px;text-align:center;position:relative;box-shadow:0 8px 20px rgba(31,31,77,.18)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(90deg,#e53935 0 16%,#f7d400 16% 32%,#00a6a6 32% 48%,#ff6b35 48% 64%,#6a4cff 64% 80%,#e53935 80% 100%);background-size:220% 100%;box-shadow:0 5px 14px rgba(31,31,77,.18);animation:colorSlide 7s linear infinite}
+nav a{color:#fff;text-decoration:none;margin:0 16px;font-weight:bold}
+nav a.active{color:#f7d400}
+@keyframes colorSlide{from{background-position:0 0}to{background-position:220% 0}}
+.page{position:relative;overflow:hidden;padding:74px 20px;background:linear-gradient(135deg,#fffceb 0%,#fff4b8 32%,#e9fbff 68%,#fff 100%)}
+.page::before{content:"";position:absolute;left:-62px;top:86px;width:236px;height:54px;border:3px solid rgba(31,31,77,.22);border-radius:8px;background:repeating-linear-gradient(90deg,rgba(31,31,77,.18) 0 2px,transparent 2px 17px),linear-gradient(135deg,rgba(247,212,0,.72),rgba(255,255,255,.62));transform:rotate(-16deg);box-shadow:0 14px 26px rgba(31,31,77,.1)}
+.page::after{content:"";position:absolute;right:-64px;bottom:80px;width:220px;height:220px;background:linear-gradient(135deg,rgba(229,57,53,.16),rgba(0,166,166,.18));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(14deg)}
+.contact-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.contact-decor span{position:absolute;display:block}
+.contact-decor .spark{width:58px;height:58px;background:#f7d400;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 56%,79% 91%,50% 70%,21% 91%,32% 56%,2% 35%,39% 35%);filter:drop-shadow(0 10px 15px rgba(31,31,77,.14))}
+.contact-decor .spark.one{left:17%;top:34px;transform:rotate(18deg)}
+.contact-decor .spark.two{right:18%;top:126px;transform:scale(.72) rotate(-16deg)}
+.contact-decor .clip{width:92px;height:34px;border:6px solid #00a6a6;border-left-color:transparent;border-radius:30px;transform:rotate(22deg)}
+.contact-decor .clip.one{left:8%;bottom:140px}
+.contact-decor .dots{width:14px;height:14px;border-radius:50%;background:#e53935;box-shadow:28px -18px 0 #f7d400,54px 10px 0 #00a6a6}
+.contact-decor .dots.one{right:9%;bottom:190px}
+.intro{position:relative;z-index:1;text-align:center;max-width:820px;margin:0 auto 34px;padding:26px 20px 10px}
+.intro::before{content:"";position:absolute;left:50%;top:0;width:min(640px,92vw);height:100%;border-radius:8px;background:rgba(255,255,255,.62);box-shadow:0 18px 42px rgba(31,31,77,.08);transform:translateX(-50%);z-index:-1}
+.intro h2{font-size:clamp(2.1rem,5vw,3.35rem);margin-bottom:12px;color:#1f1f4d;line-height:1;letter-spacing:0}
+.intro h2::after{content:"";display:block;width:168px;height:9px;margin:16px auto 0;border-radius:8px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#6a4cff)}
+.intro p{line-height:1.65;color:#333;font-size:1.05rem}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;max-width:1050px;margin:auto;align-items:start}
+.info,.form-box{position:relative;z-index:1;overflow:hidden;background:#fff;padding:34px 24px 24px;border-radius:8px;border:1px solid rgba(31,31,77,.1);box-shadow:0 16px 34px rgba(31,31,77,.14)}
+.info::before,.form-box::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#6a4cff)}
+.info::after,.form-box::after{content:"";position:absolute;right:18px;top:22px;width:52px;height:52px;border-radius:8px;background:rgba(247,212,0,.18);box-shadow:-20px 30px 0 rgba(0,166,166,.12),-50px 6px 0 rgba(229,57,53,.1);transform:rotate(12deg)}
+.info h3,.form-box h3{position:relative;z-index:1;color:#1f1f4d;margin-bottom:18px;padding-right:62px}
+.info h3::after,.form-box h3::after{content:"";position:absolute;left:0;bottom:-9px;width:70px;height:5px;border-radius:8px;background:#e53935}
+.info p{position:relative;z-index:1;line-height:1.7;color:#444;margin-bottom:12px;padding-left:16px}
+.info p::before{content:"";position:absolute;left:0;top:.75em;width:7px;height:7px;border-radius:50%;background:#00a6a6}
+.info strong{color:#1f1f4d}
+.info a{color:#e53935;font-weight:bold;text-decoration:none}
+.info a:hover{text-decoration:underline}
+form{display:grid;gap:14px}
+.hidden-field{display:none}
+label{font-weight:bold;color:#1f1f4d}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:#00a6a6;box-shadow:0 0 0 4px rgba(0,166,166,.14)}
+textarea{min-height:130px;resize:vertical}
+.btn{border:0;cursor:pointer;background:linear-gradient(90deg,#e53935,#ff6b35);color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:bold;transition:.2s;box-shadow:0 10px 18px rgba(229,57,53,.24)}
+.btn:hover{transform:translateY(-2px);background:#c62828}
+footer{background:#1f1f4d;color:#fff;text-align:center;padding:24px;margin-top:40px}
+@media(max-width:760px){
+.contact-wrap{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+.brand-lockup{display:block}
+.brand-logo{width:200px;min-width:0;margin:0 auto 10px}
+.brand-text{text-align:center}
+.header-tools img{width:56px}
+.header-tools img:nth-child(2),.header-tools img:nth-child(3){display:none}
+nav a{display:inline-block;margin:6px 10px}
+}
+</style>
+<link rel="stylesheet" href="assets/site-enhancements.css">
+<link rel="stylesheet" href="assets/cart.css">
+</head>
+<body>
+<header>
+<div class="header-tools" aria-hidden="true">
+<img src="assets/decor/header-colored-pencils.png" alt="">
+<img src="assets/decor/header-glue-stick.png" alt="">
+<img src="assets/decor/header-pelikan.png" alt="">
+<img src="assets/decor/header-marker.png" alt="">
+</div>
+<div class="brand-lockup">
+<img class="brand-logo" src="sotsan-logo-transparent.png" alt="Distribuidora Sotsan S.A. Logo">
+<div class="brand-text">
+<h1>Distribuidora Sotsan S.A.</h1>
+<p>Todo en útiles y equipo de oficina</p>
+</div>
+</div>
+</header>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="productos.html">Productos</a>
+<a href="pago.html">Pago</a>
+<a href="carrito.html" class="cart-link">Carrito <span class="cart-count" data-cart-count>0</span></a>
+<a href="contacto.html" class="active">Contacto</a>
+</nav>
+<main class="page">
+<div class="contact-decor" aria-hidden="true">
+<span class="spark one"></span>
+<span class="spark two"></span>
+<span class="clip one"></span>
+<span class="dots one"></span>
+</div>
+<section class="intro">
+<h2>Contacto</h2>
+<p>Envíenos los detalles de su pedido o cotización y le ayudaremos a conseguir los suministros que necesita.</p>
+</section>
+<section class="contact-wrap">
+<div class="info">
+<h3>Atención a Clientes</h3>
+<p><strong>Empresa:</strong> Distribuidora Sotsan S.A.</p>
+<p><strong>Teléfonos:</strong> <a href="tel:2600661">260-0661</a> / <a href="tel:2363739">236-3739</a></p>
+<p><strong>Celular:</strong> <a href="tel:66117185">6611-7185</a></p>
+<p><strong>Especialidad:</strong> útiles escolares, papelería, artículos de oficina y tecnología.</p>
+<p><strong>Pedidos:</strong> comparta la lista de productos, cantidades y fecha aproximada de entrega.</p>
+<p><strong>Servicio:</strong> domicilio disponible.</p>
+</div>
+<div class="form-box">
+<h3>Solicitar Información</h3>
+<form name="solicitud-pedido" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="solicitud-pedido">
+<input type="hidden" name="subject" value="Nueva solicitud de pedido - Distribuidora Sotsan S.A.">
+<p class="hidden-field">
+<label>No llenar este campo <input name="bot-field"></label>
+</p>
+<label for="name">Nombre</label>
+<input id="name" name="name" type="text" placeholder="Su nombre" required>
+<label for="email">Correo</label>
+<input id="email" name="email" type="email" placeholder="correo@ejemplo.com" required>
+<label for="phone">Teléfono o WhatsApp</label>
+<input id="phone" name="phone" type="tel" placeholder="Número de contacto" required>
+<label for="category">Categoría</label>
+<select id="category" name="category">
+<option>Útiles escolares</option>
+<option>Artículos de oficina</option>
+<option>Papelería</option>
+<option>Tecnología</option>
+<option>Otro producto</option>
+</select>
+<label for="message">Mensaje</label>
+<textarea id="message" name="message" placeholder="Escriba los productos, cantidades y dirección si solicita domicilio" required></textarea>
+<button class="btn" type="submit">Enviar Solicitud</button>
+</form>
+</div>
+</section>
+</main>
+<footer>
+<p>Distribuidora Sotsan S.A. | Suministros de calidad para trabajar y estudiar</p>
+</footer>
+<script src="assets/cart.js"></script>
+</body>
+</html>
+

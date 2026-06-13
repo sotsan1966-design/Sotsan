@@ -1,0 +1,729 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos | Distribuidora Sotsan S.A.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+header{position:relative;z-index:5;overflow:hidden;padding:24px 20px 30px;text-align:center;background:linear-gradient(135deg,#fff25d 0%,#ffd600 31%,#ff6b35 32%,#ff6b35 39%,#1f1f4d 40%,#1f1f4d 48%,#00a6a6 49%,#00a6a6 57%,#ffd600 58%,#fff176 100%);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 26%,rgba(255,255,255,.42) 0 8px,transparent 9px),radial-gradient(circle at 86% 30%,rgba(255,255,255,.34) 0 7px,transparent 8px),radial-gradient(circle at 24% 78%,rgba(255,255,255,.3) 0 6px,transparent 7px),radial-gradient(circle at 74% 76%,rgba(255,255,255,.32) 0 8px,transparent 9px);opacity:.85}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#1f1f4d,#e53935)}
+.brand-lockup{position:relative;z-index:2;width:min(790px,100%);margin:auto;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.86);border:2px solid rgba(31,31,77,.16);border-radius:8px;padding:14px 18px;box-shadow:0 16px 36px rgba(31,31,77,.2)}
+.brand-logo{max-width:210px;width:38%;min-width:150px;height:auto;display:block}
+.brand-text{text-align:left}
+.brand-text h1{font-size:clamp(1.55rem,4vw,2.35rem);margin-bottom:6px;color:#161616}
+.brand-text p{font-size:1.02rem;font-weight:bold;color:#c62828}
+.header-tools{position:absolute;inset:0;z-index:1;pointer-events:none}
+.header-tools img{position:absolute;width:78px;aspect-ratio:1/1;object-fit:contain;background:transparent;border:0;padding:0;filter:drop-shadow(0 12px 18px rgba(31,31,77,.28))}
+.header-tools img:nth-child(1){left:7%;top:16%;transform:rotate(-12deg)}
+.header-tools img:nth-child(2){left:20%;bottom:10%;transform:rotate(10deg)}
+.header-tools img:nth-child(3){right:19%;top:12%;transform:rotate(9deg)}
+.header-tools img:nth-child(4){right:7%;bottom:13%;transform:rotate(-8deg)}
+nav{background:#1f1f4d;padding:14px;text-align:center;position:relative;box-shadow:0 8px 20px rgba(31,31,77,.18)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(90deg,#e53935 0 16%,#f7d400 16% 32%,#00a6a6 32% 48%,#ff6b35 48% 64%,#6a4cff 64% 80%,#e53935 80% 100%);background-size:220% 100%;box-shadow:0 5px 14px rgba(31,31,77,.18);animation:colorSlide 7s linear infinite}
+nav a{color:#fff;text-decoration:none;margin:0 16px;font-weight:bold}
+nav a.active{color:#f7d400}
+@keyframes colorSlide{from{background-position:0 0}to{background-position:220% 0}}
+.page{position:relative;overflow:hidden;padding:70px 20px;background:linear-gradient(135deg,#fffceb 0%,#fff4b8 34%,#e9fbff 68%,#fff 100%)}
+.page::before{content:"";position:absolute;left:-58px;top:92px;width:230px;height:54px;border:3px solid rgba(31,31,77,.2);border-radius:8px;background:repeating-linear-gradient(90deg,rgba(31,31,77,.18) 0 2px,transparent 2px 17px),linear-gradient(135deg,rgba(247,212,0,.65),rgba(255,255,255,.55));transform:rotate(-15deg);box-shadow:0 12px 22px rgba(31,31,77,.08)}
+.page::after{content:"";position:absolute;right:-74px;top:280px;width:250px;height:250px;background:linear-gradient(135deg,rgba(229,57,53,.16),rgba(0,166,166,.18));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(12deg)}
+.intro{position:relative;z-index:1;text-align:center;max-width:820px;margin:0 auto 34px;padding:26px 20px 8px}
+.intro::before{content:"";position:absolute;left:50%;top:0;width:min(620px,92vw);height:100%;border-radius:8px;background:rgba(255,255,255,.58);box-shadow:0 18px 42px rgba(31,31,77,.08);transform:translateX(-50%);z-index:-1}
+.intro h2{font-size:clamp(2.1rem,5vw,3.35rem);margin-bottom:12px;color:#1f1f4d;line-height:1;letter-spacing:0}
+.intro h2::after{content:"";display:block;width:168px;height:9px;margin:16px auto 0;border-radius:8px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#6a4cff)}
+.intro p{line-height:1.65;color:#333;font-size:1.05rem}
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1100px;margin:0 auto}
+.grid::before{content:"";position:absolute;left:-26px;top:-22px;width:88px;height:88px;background:#e53935;clip-path:polygon(50% 0,62% 32%,98% 32%,69% 53%,80% 90%,50% 68%,20% 90%,31% 53%,2% 32%,38% 32%);filter:drop-shadow(0 10px 14px rgba(31,31,77,.14));z-index:-1}
+.grid::after{content:"";position:absolute;right:-34px;bottom:-20px;width:160px;height:36px;border:2px solid rgba(31,31,77,.28);border-radius:8px;background:repeating-linear-gradient(90deg,rgba(31,31,77,.16) 0 2px,transparent 2px 20px),linear-gradient(135deg,#00a6a6,#74e0dd);transform:rotate(10deg);z-index:-1}
+.card{--accent:#e53935;--accent-soft:rgba(229,57,53,.13);position:relative;overflow:hidden;background:#fff;padding:34px 24px 24px;border-radius:8px;border:1px solid rgba(31,31,77,.1);box-shadow:0 14px 30px rgba(31,31,77,.12);transition:transform .2s,box-shadow .2s;min-height:260px}
+.card:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 20px 36px rgba(31,31,77,.18)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:linear-gradient(90deg,var(--accent),#f7d400,#00a6a6)}
+.card::after{content:"";position:absolute;right:16px;top:22px;width:48px;height:48px;border-radius:8px;background:var(--accent-soft);box-shadow:-18px 28px 0 rgba(247,212,0,.16),-46px 4px 0 rgba(0,166,166,.12);transform:rotate(12deg)}
+.card:nth-child(1){--accent:#e53935;--accent-soft:rgba(229,57,53,.13)}
+.card:nth-child(2){--accent:#00a6a6;--accent-soft:rgba(0,166,166,.15)}
+.card:nth-child(3){--accent:#f7b500;--accent-soft:rgba(247,181,0,.18)}
+.card:nth-child(4){--accent:#6a4cff;--accent-soft:rgba(106,76,255,.13)}
+.card:nth-child(5){--accent:#34a853;--accent-soft:rgba(52,168,83,.13)}
+.card h3{position:relative;margin-bottom:22px;color:#1f1f4d;text-align:left;padding-right:56px;font-size:1.15rem}
+.card h3::after{content:"";position:absolute;left:0;bottom:-10px;width:68px;height:5px;border-radius:8px;background:var(--accent)}
+.card ul{position:relative;z-index:1;list-style:none;line-height:1.65;color:#444}
+.card li{position:relative;border-bottom:1px solid #eee;padding:8px 0 8px 18px}
+.card li::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;border-radius:50%;background:var(--accent);transform:translateY(-50%)}
+.card li:last-child{border-bottom:0}
+.catalog{position:relative;z-index:1;max-width:1180px;margin:54px auto 0}
+.catalog-header{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.catalog-title h2{font-size:1.8rem;color:#1f1f4d;margin-bottom:8px}
+.catalog-title p{color:#444;line-height:1.5}
+.search-box{width:100%;max-width:320px}
+.search-box label{display:block;font-weight:bold;color:#1f1f4d;margin-bottom:8px}
+.search-box input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff}
+.category-bar{position:relative;display:flex;gap:14px;overflow-x:auto;max-width:1180px;margin:0 auto 30px;padding:16px;background:linear-gradient(135deg,#fff 0%,#fff8cf 52%,#e9fbff 100%);border:2px solid rgba(31,31,77,.1);border-radius:8px;box-shadow:0 14px 30px rgba(31,31,77,.13);scrollbar-width:thin}
+.category-bar::before{content:"Categorías";flex:0 0 auto;align-self:center;background:#e53935;color:#f7d400;border:3px solid #f7d400;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:.95rem;text-transform:uppercase;line-height:1;box-shadow:0 10px 22px rgba(31,31,77,.2);transform:rotate(-8deg)}
+.category-bar button{position:relative;flex:0 0 auto;min-width:168px;border:0;background:#fff;color:#1f1f4d;border-radius:8px;padding:18px 18px 18px 58px;font-size:1rem;font-weight:900;cursor:pointer;transition:.2s;box-shadow:0 8px 18px rgba(31,31,77,.12);text-align:left}
+.category-bar button::before{content:attr(data-icon);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#f7d400;color:#1f1f4d;font-size:1.15rem;box-shadow:inset 0 -3px 0 rgba(31,31,77,.12)}
+.category-bar button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6)}
+.category-bar button:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 24px rgba(31,31,77,.18)}
+.category-bar button.active{background:#1f1f4d;color:#f7d400;box-shadow:0 16px 28px rgba(31,31,77,.24)}
+.category-bar button.active::before{background:#e53935;color:#f7d400}
+.catalog-groups{display:grid;gap:28px}
+.category-section{padding-top:14px;border-top:3px solid #f7d400}
+.category-section h3{font-size:1.25rem;color:#1f1f4d;margin-bottom:14px}
+.category-section h3 span{font-size:.9rem;color:#666;font-weight:normal}
+.category-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.product-card{background:#fff;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.08);padding:14px;min-height:220px;display:flex;flex-direction:column;gap:12px}
+.product-card a{color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:12px;height:100%}
+.product-card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border:1px solid #eee;border-radius:6px;padding:8px}
+.product-card h3{font-size:.95rem;line-height:1.3;color:#1f1f4d;word-break:break-word}
+.product-card p{font-size:.82rem;color:#666;word-break:break-word}
+.product-card .view-product{margin-top:auto;color:#e53935;font-weight:bold;font-size:.86rem}
+.empty-state{display:none;background:#fff;border-radius:8px;padding:22px;text-align:center;color:#444;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.empty-state.show{display:block}
+.cta{text-align:center;margin-top:36px}
+.btn{display:inline-block;background:#e53935;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:bold;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#c62828}
+footer{background:#1f1f4d;color:#fff;text-align:center;padding:24px;margin-top:40px}
+@media(max-width:760px){
+.catalog-header{display:block}
+.search-box{max-width:none;margin-top:16px}
+}
+@media(max-width:520px){
+.brand-lockup{display:block}
+.brand-logo{width:200px;min-width:0;margin:0 auto 10px}
+.brand-text{text-align:center}
+.header-tools img{width:56px}
+.header-tools img:nth-child(2),.header-tools img:nth-child(3){display:none}
+nav a{display:inline-block;margin:6px 10px}
+.category-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-card{padding:12px;min-height:190px}
+}
+</style>
+<link rel="stylesheet" href="assets/site-enhancements.css">
+<link rel="stylesheet" href="assets/cart.css">
+</head>
+<body>
+<header>
+<div class="header-tools" aria-hidden="true">
+<img src="assets/decor/header-colored-pencils.png" alt="">
+<img src="assets/decor/header-glue-stick.png" alt="">
+<img src="assets/decor/header-pelikan.png" alt="">
+<img src="assets/decor/header-marker.png" alt="">
+</div>
+<div class="brand-lockup">
+<img class="brand-logo" src="sotsan-logo-transparent.png" alt="Distribuidora Sotsan S.A. Logo">
+<div class="brand-text">
+<h1>Distribuidora Sotsan S.A.</h1>
+<p>Todo en útiles y equipo de oficina</p>
+</div>
+</div>
+</header>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="productos.html" class="active">Productos</a>
+<a href="pago.html">Pago</a>
+<a href="carrito.html" class="cart-link">Carrito <span class="cart-count" data-cart-count>0</span></a>
+<a href="contacto.html">Contacto</a>
+</nav>
+<main class="page">
+<section class="intro">
+<h2>Productos</h2>
+<p>Contamos con suministros escolares, artículos de oficina, papelería, tecnología, limpieza y cafetería para empresas, estudiantes y centros educativos.</p>
+</section>
+<section class="grid">
+<article class="card">
+<h3>Útiles Escolares</h3>
+<ul>
+<li>Cuadernos y libretas</li>
+<li>Lápices, bolígrafos y marcadores</li>
+<li>Reglas, tijeras y pegamento</li>
+<li>Mochilas y cartucheras</li>
+</ul>
+</article>
+<article class="card">
+<h3>Artículos de Oficina</h3>
+<ul>
+<li>Carpetas y archivadores</li>
+<li>Grapadoras, clips y sujetapapeles</li>
+<li>Calculadoras y organizadores</li>
+<li>Cinta adhesiva y notas adhesivas</li>
+</ul>
+</article>
+<article class="card">
+<h3>Papelería</h3>
+<ul>
+<li>Papel bond y papel de colores</li>
+<li>Sobres, etiquetas y cartulinas</li>
+<li>Folders y separadores</li>
+<li>Material para impresiones</li>
+</ul>
+</article>
+<article class="card">
+<h3>Tecnología</h3>
+<ul>
+<li>Impresoras y accesorios</li>
+<li>Tintas y tóner</li>
+<li>Teclados, mouse y memorias USB</li>
+<li>Consumibles para oficina</li>
+</ul>
+</article>
+<article class="card">
+<h3>Limpieza y Cafetería</h3>
+<ul>
+<li>Desinfectantes y aromatizantes</li>
+<li>Bolsas, esponjas y productos de limpieza</li>
+<li>Vasos y artículos para cafetería</li>
+<li>Productos de consumo diario</li>
+</ul>
+</article>
+</section>
+<section class="catalog" aria-labelledby="catalog-title">
+<div class="catalog-header">
+<div class="catalog-title">
+<h2 id="catalog-title">Catálogo de SKU</h2>
+<p><span data-product-count>116</span> productos disponibles. Busque por SKU o nombre de archivo.</p>
+</div>
+<div class="search-box">
+<label for="product-search">Buscar SKU</label>
+<input id="product-search" type="search" placeholder="Ej. 745301..." data-product-search>
+</div>
+</div>
+<div class="category-bar" aria-label="Filtrar productos por categoría">
+<button class="active" type="button" data-category-filter="all" data-icon="★">Todos</button>
+<button type="button" data-category-filter="Útiles Escolares" data-icon="✎">Útiles Escolares</button>
+<button type="button" data-category-filter="Artículos de Oficina" data-icon="✂">Artículos de Oficina</button>
+<button type="button" data-category-filter="Papelería" data-icon="▤">Papelería</button>
+<button type="button" data-category-filter="Tecnología" data-icon="⌘">Tecnología</button>
+<button type="button" data-category-filter="Limpieza y Cafetería" data-icon="✓">Limpieza y Cafetería</button>
+</div>
+<div class="catalog-groups" data-product-grid></div>
+<p class="empty-state" data-empty-state>No se encontraron productos con ese SKU.</p>
+</section>
+<div class="cta">
+<a href="contacto.html" class="btn">Solicitar Cotización</a>
+</div>
+</main>
+<footer>
+<p>Distribuidora Sotsan S.A. | Suministros de calidad para trabajar y estudiar</p>
+</footer>
+<script>
+const productCategories = [
+{
+name: 'Útiles Escolares',
+files: [
+'04222970501.jpg',
+'04229509247.jpg',
+'072512009000.jpg',
+'072512143926.jpg',
+'3474371277014.jpg',
+'4710850916135.jpg',
+'4711577020273.jpg',
+'4711577020280.jpg',
+'4711577020303.jpg',
+'4902506059864.jpg',
+'6925040157016.jpg',
+'6932149412335.jpg',
+'718594050256.jpg',
+'7453010001384.png',
+'7453010046613.jpg',
+'7453015136203.jpg',
+'7453015143201.jpg',
+'7453015157659.jpg',
+'7453015158212.jpg',
+'7453015159172.jpg',
+'7453078516387.jpg',
+'7453078524276.jpg',
+'7501015201695.jpg',
+'7591147007395.jpg',
+'7591163100223.jpg',
+'884851028974.jpg',
+'9597211101929.jpg',
+'SKU 07166200486.jpg',
+'SKU 7453038434072.png'
+]
+},
+{
+name: 'Artículos de Oficina',
+files: [
+'021200074431.jpg',
+'071641587045.jpg',
+'071641587083.jpg',
+'077914007067.jpg',
+'077914009245.jpg',
+'077914009252.jpg',
+'3452466786504.jpg',
+'4710850836549.jpg',
+'4711577032900.jpg',
+'4895028128005.jpg',
+'4895028132002.jpg',
+'6637019855808.jpg',
+'6921615433004.jpg',
+'735854778804.jpg',
+'7453010000356.jpg',
+'7453010000363.jpg',
+'745301000349.jpg',
+'7453010003492.jpg',
+'7453010038151.jpg',
+'7453015101256.jpg',
+'7453015101652.jpg',
+'7453015101775.jpg',
+'7453015101935.jpg',
+'7453015102475.jpg',
+'7453015102499.jpg',
+'7453015103397.jpg',
+'7453015103410.jpg',
+'7453015104219.jpg',
+'7453015119152.jpg',
+'7453015123890.jpg',
+'7453015127621.jpg',
+'7453015140606.jpg',
+'7453015148442.jpg',
+'7453015149883.jpg',
+'7453015151732.jpg',
+'7453015153446.jpg',
+'7453038410984.jpg',
+'7453038443920.jpg',
+'7453038450140.jpg',
+'7453038452625.jpg',
+'8802966060706.jpg',
+'888317001497.jpg',
+'9621615433004.jpg',
+'9621615433004-1.jpg',
+'porta-saco.jpeg',
+'psatapes.jpg',
+'SKU 7453015149883.png',
+'SKU 7453015156980.jpg',
+'SKU 7453038471374.jpeg',
+'SKU 7453078539102.png'
+]
+},
+{
+name: 'Papelería',
+files: [
+'021200513985.jpg',
+'087444104501.jpg',
+'4011169514044.jpg',
+'7453015107623.jpg',
+'7453015108187.jpg',
+'7453015114133.jpg',
+'7453015121872.jpg',
+'7453015124927.jpg',
+'745301515039.jpg',
+'7453015156027.jpg',
+'7453038403924.jpg',
+'7453068235052.jpg',
+'7501015202609.jpg',
+'9823615500878.jpg',
+'Rollo-Papel.jpg',
+'SKU 8993280000698.jpg'
+]
+},
+{
+name: 'Tecnología',
+files: [
+'010343601345.jpg',
+'010343605503.jpg',
+'025215723025.jpg',
+'025215961724.jpg',
+'041333000992.jpg',
+'192018046757.jpg',
+'459526607219.jpg',
+'4960999035598.jpg',
+'7453010064075.jpg',
+'798302165137.jpg',
+'798302167148.jpg',
+'SKU 013803258998.jpg',
+'SKU 013803268201.jpg'
+]
+},
+{
+name: 'Limpieza y Cafetería',
+files: [
+'18718700112.jpg',
+'40403.jpg',
+'7451002505674.jpg',
+'7501032907075.jpg',
+'lysol-19-oz-150x150.jpg',
+'SKU 404402.png',
+'SKU 7426501200740.jpeg',
+'SKU 757962010058.jpg'
+]
+}
+];
+
+const productNames = {
+'04222970501.jpg': 'Marcador permanente rojo',
+'04229509247.jpg': 'Crayones Sargent Art 24 colores',
+'072512009000.jpg': 'Pasteles de aceite Pentel Arts 25 colores',
+'072512143926.jpg': 'Bolígrafo Pentel EnerGel azul',
+'3474371277014.jpg': 'Bolígrafo Superb negro',
+'4710850916135.jpg': 'Pegamento líquido escolar',
+'4711577020273.jpg': 'Resaltador Pentel S515-G amarillo',
+'4711577020280.jpg': 'Resaltador Pentel S515-K verde',
+'4711577020303.jpg': 'Resaltador Pentel S515-S azul',
+'4902506059864.jpg': 'Corrector tipo lápiz Pentel Micro',
+'6925040157016.jpg': 'Resaltadores Golden 12 colores',
+'6932149412335.jpg': 'Bolígrafos Senior 3 unidades',
+'718594050256.jpg': 'Cola blanca Glue Bond',
+'7453010001384.png': 'Pegamento en barra Pelikan',
+'7453010046613.jpg': 'Marcadores permanentes Pointer 4 colores',
+'7453015136203.jpg': 'Silicona líquida escolar',
+'7453015143201.jpg': 'Bolígrafo Studmark Ball Pen',
+'7453015157659.jpg': 'Marcadores permanentes Studmark',
+'7453015158212.jpg': 'Libreta taquigráfica Studmark 80 hojas',
+'7453015159172.jpg': 'Bolígrafos de gel con escarcha Studmark',
+'7453078516387.jpg': 'Dispensador de clips Point',
+'7453078524276.jpg': 'Bolígrafo Corona negro caja 50',
+'7501015201695.jpg': 'Tinta para sello Pelikan azul',
+'7591147007395.jpg': 'Marcador Ofica verde',
+'7591163100223.jpg': 'Lápices No. 2 Dixon paquete 12',
+'884851028974.jpg': 'Bolígrafo Pentel Fine Point BX417 negro',
+'9597211101929.jpg': 'Lápices de colores Dfmak 12 colores',
+'SKU 07166200486.jpg': 'Crayones Crayola 48 colores',
+'SKU 7453038434072.png': 'Bolígrafos tinta azul, negra y roja',
+'021200074431.jpg': 'Cinta adhesiva transparente Highland',
+'071641587045.jpg': 'Tinta roll-on Stanford verde',
+'071641587083.jpg': 'Tinta roll-on Stanford violeta',
+'077914007067.jpg': 'Engrapadora Bostitch negra',
+'077914009245.jpg': 'Grapas Bostitch 3/8 pulg.',
+'077914009252.jpg': 'Grapas Bostitch 1/2 pulg. heavy duty',
+'3452466786504.jpg': 'Repuestos de minas para portaminas',
+'4710850836549.jpg': 'Almohadilla para sello metálica',
+'4711577032900.jpg': 'Borrador magnético para pizarra',
+'4895028128005.jpg': 'Clips binder Dacati 15 mm',
+'4895028132002.jpg': 'Clips binder Dacati 41 mm',
+'6637019855808.jpg': 'Fastener plástico Ofimak',
+'6921615433004.jpg': 'Dispensador de cinta adhesiva',
+'735854778804.jpg': 'Clips metálicos surtidos',
+'7453010000356.jpg': 'Clips binder Point 51 mm',
+'7453010000363.jpg': 'Clips binder Point 32 mm',
+'745301000349.jpg': 'Clips binder Pointer 32 mm',
+'7453010003492.jpg': 'Clips binder Pointer 32 mm',
+'7453010038151.jpg': 'Clips sujeta papel Point 33 mm',
+'7453015101256.jpg': 'Grapas Studmark 26/6',
+'7453015101652.jpg': 'Clips Studmark 19 mm',
+'7453015101775.jpg': 'Clips mariposa Studmark No. 2',
+'7453015101935.jpg': 'Ligas de hule Studmark 1/4 lb',
+'7453015102475.jpg': 'Perforadora Studmark',
+'7453015102499.jpg': 'Grapas Studmark 23/8 heavy duty',
+'7453015103397.jpg': 'Clips jumbo Studmark',
+'7453015103410.jpg': 'Clips Studmark 33 mm',
+'7453015104219.jpg': 'Sacagrapas heavy duty',
+'7453015119152.jpg': 'Tabla portapapeles con clip',
+'7453015123890.jpg': 'Tinta para almohadilla Studmark negra',
+'7453015127621.jpg': 'Clips de colores Studmark',
+'7453015140606.jpg': 'Almohadilla para sello Studmark',
+'7453015148442.jpg': 'Engrapadora Studmark negra',
+'7453015149883.jpg': 'Fastener metálico Studmark 7 cm',
+'7453015151732.jpg': 'Sacapuntas eléctrico Studmark',
+'7453015153446.jpg': 'Cinta masking tape Studmark 48 mm',
+'7453038410984.jpg': 'Ligas de hule 1/4 lb',
+'7453038443920.jpg': 'Tachuelas de colores Point No. 10',
+'7453038450140.jpg': 'Teclado para computadora',
+'7453038452625.jpg': 'Perforadora metálica Pointer 30 hojas',
+'8802966060706.jpg': 'Grapas heavy duty 23/17',
+'888317001497.jpg': 'Cúter retráctil Stanley',
+'9621615433004.jpg': 'Dispensador de cinta Studmark',
+'9621615433004-1.jpg': 'Dispensador de cinta Studmark',
+'porta-saco.jpeg': 'Porta saco de madera',
+'psatapes.jpg': 'Cinta masking tape PSA',
+'SKU 7453015149883.png': 'Fastener plástico transparente',
+'SKU 7453015156980.jpg': 'Corrector en cinta',
+'SKU 7453038471374.jpeg': 'Dispensador de cinta Pointer 24 mm',
+'SKU 7453078539102.png': 'Engrapadora Pointer',
+'021200513985.jpg': 'Separadores adhesivos Post-it Tabs',
+'087444104501.jpg': 'Tarjetas rayadas 3 x 5',
+'4011169514044.jpg': 'Notas adhesivas amarillas 3 x 5',
+'7453015107623.jpg': 'Protectores de hojas Studmark',
+'7453015108187.jpg': 'Notas adhesivas Studmark rosadas',
+'7453015114133.jpg': 'Micas para laminadora térmica Studmark',
+'7453015121872.jpg': 'Folder plástico rojo con prensa',
+'7453015124927.jpg': 'Banderitas adhesivas Studmark',
+'745301515039.jpg': 'Cubo de notas adhesivas Studmark 2 x 2',
+'7453015156027.jpg': 'Notas adhesivas Studmark amarillas',
+'7453038403924.jpg': 'Indicadores de firma Pointer',
+'7453068235052.jpg': 'Cartulina blanca',
+'7501015202609.jpg': 'Papel copia Pelikan Pentacopy 200 hojas',
+'9823615500878.jpg': 'Tarjetas rayadas blancas 5 x 8',
+'Rollo-Papel.jpg': 'Rollo de papel térmico',
+'SKU 8993280000698.jpg': 'Papel bond Brilliant Laser Copy',
+'010343601345.jpg': 'Cartucho Epson 7762L',
+'010343605503.jpg': 'Cinta Epson para impresora',
+'025215723025.jpg': 'Baterías Maxell D paquete 2',
+'025215961724.jpg': 'Baterías Maxell AAA paquete 2',
+'041333000992.jpg': 'Baterías Duracell C paquete 2',
+'192018046757.jpg': 'Tóner HP LaserJet 58A negro',
+'459526607219.jpg': 'Calculadora científica Casio fx-82MS',
+'4960999035598.jpg': 'Calculadora Canon de escritorio',
+'7453010064075.jpg': 'Kit limpiador de pantallas',
+'798302165137.jpg': 'Mouse Xtech XTM-195',
+'798302167148.jpg': 'Cámara web Xtech XTC-306',
+'SKU 013803258998.jpg': 'Tinta Canon GI-190 C cian',
+'SKU 013803268201.jpg': 'Tinta Canon GI-190 BK negra',
+'18718700112.jpg': 'Jabón líquido SIP naranja',
+'40403.jpg': 'Jabón líquido SIP rojo',
+'7451002505674.jpg': 'Bolsas de basura Vikingo 6 galones',
+'7501032907075.jpg': 'Aromatizante Air Wick aerosol',
+'lysol-19-oz-150x150.jpg': 'Desinfectante Lysol aerosol 19 oz',
+'SKU 404402.png': 'Limpiador líquido SIP lavanda',
+'SKU 7426501200740.jpeg': 'Vasos de cartón desechables',
+'SKU 757962010058.jpg': 'Esponja lavaplatos Contraste'
+};
+
+const productGrid = document.querySelector('[data-product-grid]');
+const productSearch = document.querySelector('[data-product-search]');
+const productCount = document.querySelector('[data-product-count]');
+const emptyState = document.querySelector('[data-empty-state]');
+const categoryButtons = document.querySelectorAll('[data-category-filter]');
+let activeCategory = 'all';
+
+function productSlug(text){
+return normalizeSearch(text)
+.replace(/[^a-z0-9]+/g, '-')
+.replace(/^-+|-+$/g, '') || 'producto';
+}
+
+const productPages = {};
+const usedProductSlugs = {};
+productCategories.forEach(category => {
+category.files.forEach(fileName => {
+const baseSlug = productSlug(productFileLabel(fileName));
+const count = usedProductSlugs[baseSlug] || 0;
+usedProductSlugs[baseSlug] = count + 1;
+productPages[fileName] = count === 0 ? baseSlug : `${baseSlug}-${count + 1}`;
+});
+});
+
+function productFileLabel(fileName){
+const baseName = fileName
+.replace(/\.[^.]+$/, '')
+.replace(/^SKU\s+/i, '')
+.replace(/-\d+x\d+$/i, '')
+.replace(/-/g, ' ')
+.trim();
+
+if(/^\d/.test(baseName)){
+return `SKU ${baseName}`;
+}
+
+return baseName
+.split(/\s+/)
+.map(word => word.charAt(0).toUpperCase() + word.slice(1))
+.join(' ');
+}
+
+function productLabel(fileName){
+return productNames[fileName] || productFileLabel(fileName);
+}
+
+function productSku(fileName){
+return fileName
+.replace(/\.[^.]+$/, '')
+.replace(/^SKU\s+/i, '')
+.replace(/-\d+x\d+$/i, '')
+.trim();
+}
+
+function normalizeSearch(text){
+return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function escapeAttribute(value){
+return String(value)
+.replace(/&/g, '&amp;')
+.replace(/"/g, '&quot;')
+.replace(/</g, '&lt;');
+}
+
+function escapeHtml(value){
+return String(value)
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#039;');
+}
+
+const ADMIN_PRODUCTS_KEY = 'sotsanAdminProducts';
+let adminProductsCache = readLocalAdminProducts();
+
+function readLocalAdminProducts(){
+try{
+return JSON.parse(localStorage.getItem(ADMIN_PRODUCTS_KEY)) || [];
+}catch(error){
+return [];
+}
+}
+
+function readAdminProducts(){
+return adminProductsCache;
+}
+
+async function loadServerProducts(){
+if(window.location.protocol === 'file:'){
+return;
+}
+try{
+const response = await fetch('/api/products-public', {cache: 'no-store'});
+if(!response.ok){
+return;
+}
+const data = await response.json();
+if(Array.isArray(data.products)){
+adminProductsCache = data.products;
+renderProducts(productSearch.value);
+}
+}catch(error){
+}
+}
+
+function normalizeSku(value){
+return String(value || '').trim().toLowerCase();
+}
+
+function formatCatalogPrice(value){
+const number = Number(String(value || '').replace(',', '.'));
+return Number.isFinite(number) && number > 0 ? `B/. ${number.toFixed(2)}` : 'Precio por confirmar';
+}
+
+function baseCatalogItems(){
+return productCategories.flatMap(category => category.files.map(fileName => ({
+id: `base-${productSku(fileName)}`,
+name: productLabel(fileName),
+sku: productSku(fileName),
+category: category.name,
+image: `assets/products/${fileName}`,
+fileName,
+page: productPages[fileName],
+price: ''
+})));
+}
+
+function catalogItems(){
+const adminProducts = readAdminProducts();
+const overrides = {};
+adminProducts.forEach(product => {
+const sku = normalizeSku(product.sku);
+if(sku){
+overrides[sku] = product;
+}
+});
+
+const usedAdminSkus = new Set();
+const baseItems = baseCatalogItems().map(product => {
+const override = overrides[normalizeSku(product.sku)];
+if(!override){
+return product;
+}
+usedAdminSkus.add(normalizeSku(product.sku));
+return {
+...product,
+name: override.name || product.name,
+category: override.category || product.category,
+price: override.price || product.price,
+image: override.imageData || override.imageUrl || product.image,
+notes: override.notes || ''
+};
+});
+
+const addedItems = adminProducts
+.filter(product => !usedAdminSkus.has(normalizeSku(product.sku)))
+.map(product => ({
+id: product.id,
+name: product.name || product.sku,
+sku: product.sku,
+category: product.category || 'Artículos de Oficina',
+price: product.price || '',
+image: product.imageData || product.imageUrl || 'assets/decor/header-colored-pencils.png',
+fileName: '',
+page: ''
+}));
+
+return [...baseItems, ...addedItems];
+}
+
+function renderProductCard(product){
+const label = product.name;
+const sku = product.sku;
+const categoryName = product.category;
+const pageHref = product.page ? `producto/${product.page}.html` : `contacto.html?sku=${encodeURIComponent(sku)}`;
+const linkText = product.page ? 'Ver producto' : 'Solicitar información';
+return `
+<article class="product-card">
+<a href="${pageHref}" aria-label="Ver ${escapeAttribute(label)}">
+<img src="${escapeAttribute(product.image)}" alt="${escapeAttribute(label)}" loading="lazy">
+<h3>${escapeHtml(label)}</h3>
+<p>SKU: ${escapeHtml(sku)}</p>
+<p class="product-price">${formatCatalogPrice(product.price)}</p>
+<span class="view-product">${linkText}</span>
+</a>
+<button class="cart-add-small" type="button" data-cart-add data-name="${escapeAttribute(label)}" data-sku="${escapeAttribute(sku)}" data-category="${escapeAttribute(categoryName)}" data-image="${escapeAttribute(product.image)}" data-price="${escapeAttribute(product.price || '')}">Agregar al carrito</button>
+</article>
+`;
+}
+
+function renderProducts(searchTerm = ''){
+const term = normalizeSearch(searchTerm.trim());
+let visibleTotal = 0;
+const products = catalogItems();
+const categoryNames = productCategories.map(category => category.name);
+products.forEach(product => {
+if(!categoryNames.includes(product.category)){
+categoryNames.push(product.category);
+}
+});
+
+productGrid.innerHTML = '';
+categoryNames.forEach(categoryName => {
+if(activeCategory !== 'all' && categoryName !== activeCategory){
+return;
+}
+
+const visibleProducts = products.filter(product => {
+if(product.category !== categoryName){
+return false;
+}
+const label = normalizeSearch(product.name);
+const sku = normalizeSearch(product.sku);
+const category = normalizeSearch(product.category);
+return label.includes(term) || sku.includes(term) || category.includes(term);
+});
+
+if(visibleProducts.length === 0){
+return;
+}
+
+visibleTotal += visibleProducts.length;
+const section = document.createElement('section');
+const productText = visibleProducts.length === 1 ? 'producto' : 'productos';
+section.className = 'category-section';
+section.innerHTML = `
+<h3>${categoryName} <span>${visibleProducts.length} ${productText}</span></h3>
+<div class="category-products">
+${visibleProducts.map(product => renderProductCard(product)).join('')}
+</div>
+`;
+productGrid.appendChild(section);
+});
+
+productCount.textContent = visibleTotal;
+emptyState.classList.toggle('show', visibleTotal === 0);
+}
+
+productSearch.addEventListener('input', event => renderProducts(event.target.value));
+categoryButtons.forEach(button => {
+button.addEventListener('click', () => {
+activeCategory = button.dataset.categoryFilter;
+categoryButtons.forEach(item => item.classList.remove('active'));
+button.classList.add('active');
+renderProducts(productSearch.value);
+document.querySelector('.catalog').scrollIntoView({behavior:'smooth',block:'start'});
+});
+});
+renderProducts();
+loadServerProducts();
+</script>
+<script src="assets/cart.js"></script>
+</body>
+</html>
+

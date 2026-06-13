@@ -1,0 +1,11 @@
+{
+  "name": "distribuidora-sotsan-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"console.log('Static website ready for Netlify')\""
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
+  }
+}

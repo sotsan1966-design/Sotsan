@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pago y Pedido | Distribuidora Sotsan S.A.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1f1f4d;--yellow:#f7d400;--red:#e53935;--teal:#00a6a6;--ink:#222}
+body{font-family:Arial,sans-serif;background:#f5f5f5;color:var(--ink)}
+header{position:relative;z-index:5;overflow:hidden;padding:24px 20px 30px;text-align:center;background:linear-gradient(135deg,#fff25d 0%,#ffd600 31%,#ff6b35 32%,#ff6b35 39%,#1f1f4d 40%,#1f1f4d 48%,#00a6a6 49%,#00a6a6 57%,#ffd600 58%,#fff176 100%);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 26%,rgba(255,255,255,.42) 0 8px,transparent 9px),radial-gradient(circle at 86% 30%,rgba(255,255,255,.34) 0 7px,transparent 8px),radial-gradient(circle at 24% 78%,rgba(255,255,255,.3) 0 6px,transparent 7px),radial-gradient(circle at 74% 76%,rgba(255,255,255,.32) 0 8px,transparent 9px);opacity:.85}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#1f1f4d,#e53935)}
+.brand-lockup{position:relative;z-index:2;width:min(790px,100%);margin:auto;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.86);border:2px solid rgba(31,31,77,.16);border-radius:8px;padding:14px 18px;box-shadow:0 16px 36px rgba(31,31,77,.2)}
+.brand-logo{max-width:210px;width:38%;min-width:150px;height:auto;display:block}.brand-text{text-align:left}.brand-text h1{font-size:clamp(1.55rem,4vw,2.35rem);margin-bottom:6px;color:#161616}.brand-text p{font-size:1.02rem;font-weight:bold;color:#c62828}
+.header-tools{position:absolute;inset:0;z-index:1;pointer-events:none}.header-tools img{position:absolute;width:78px;aspect-ratio:1/1;object-fit:contain;background:transparent;border:0;padding:0;filter:drop-shadow(0 12px 18px rgba(31,31,77,.28))}.header-tools img:nth-child(1){left:7%;top:16%;transform:rotate(-12deg)}.header-tools img:nth-child(2){left:20%;bottom:10%;transform:rotate(10deg)}.header-tools img:nth-child(3){right:19%;top:12%;transform:rotate(9deg)}.header-tools img:nth-child(4){right:7%;bottom:13%;transform:rotate(-8deg)}
+nav{background:var(--navy);padding:14px;text-align:center;position:relative;box-shadow:0 8px 20px rgba(31,31,77,.18)}nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(90deg,#e53935 0 16%,#f7d400 16% 32%,#00a6a6 32% 48%,#ff6b35 48% 64%,#6a4cff 64% 80%,#e53935 80% 100%);background-size:220% 100%;box-shadow:0 5px 14px rgba(31,31,77,.18);animation:colorSlide 7s linear infinite}nav a{color:#fff;text-decoration:none;margin:0 16px;font-weight:bold}nav a.active,nav a:hover{color:var(--yellow)}@keyframes colorSlide{from{background-position:0 0}to{background-position:220% 0}}
+footer{background:var(--navy);color:#fff;text-align:center;padding:24px;margin-top:40px}
+@media(max-width:560px){.brand-lockup{display:block}.brand-logo{width:200px;min-width:0;margin:0 auto 10px}.brand-text{text-align:center}.header-tools img{width:56px}.header-tools img:nth-child(2),.header-tools img:nth-child(3){display:none}nav a{display:inline-block;margin:6px 10px}}
+
+.payment-page{position:relative;overflow:hidden;padding:70px 20px;background:linear-gradient(135deg,#fff 0%,#fff7cf 45%,#e9fbff 100%)}.payment-page::before{content:"";position:absolute;right:-48px;top:90px;width:148px;height:148px;background:linear-gradient(135deg,var(--red) 0 50%,var(--teal) 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.18}.payment-wrap{position:relative;max-width:1120px;margin:auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start}.summary,.pay-form{background:#fff;border-radius:8px;box-shadow:0 16px 34px rgba(31,31,77,.14);padding:24px;position:relative;overflow:hidden}.summary::before,.pay-form::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--teal))}.summary h2,.pay-form h2{color:var(--navy);margin-bottom:16px}.product-preview{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin:18px 0}.product-preview img{width:120px;aspect-ratio:1/1;object-fit:contain;border:1px solid #eee;border-radius:8px;padding:10px;background:#fff}.product-preview h3{color:var(--red);margin-bottom:8px}.pill-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.pill{background:#fff8cf;color:var(--navy);border:1px solid rgba(31,31,77,.12);border-radius:8px;padding:10px 12px;font-weight:bold}.safe-note{background:#e9fbff;border-left:6px solid var(--teal);border-radius:8px;padding:14px;color:#333;line-height:1.5}form{display:grid;gap:14px}label{font-weight:bold;color:var(--navy)}input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff}textarea{min-height:110px;resize:vertical}.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.method-grid label{border:1px solid #d8d8e8;border-radius:8px;padding:12px;background:#fff;cursor:pointer;display:grid;gap:6px}.method-grid input{width:auto}.btn{display:inline-block;border:0;border-radius:8px;padding:14px 22px;background:var(--red);color:#fff;text-decoration:none;font-weight:bold;cursor:pointer;transition:.2s;text-align:center}.btn:hover{transform:translateY(-2px);background:#c62828}.btn.secondary{background:var(--navy)}.btn.secondary:hover{background:#121234}.form-actions{display:flex;gap:12px;flex-wrap:wrap}.hidden-field{display:none}@media(max-width:840px){.payment-wrap{grid-template-columns:1fr}.method-grid{grid-template-columns:1fr}.form-actions{display:grid}.product-preview{grid-template-columns:92px 1fr}.product-preview img{width:92px}}
+
+.payment-page{padding:74px 20px;background:linear-gradient(135deg,#fffceb 0%,#fff4b8 34%,#e9fbff 68%,#fff 100%)}
+.payment-page::before{left:-62px;right:auto;top:92px;width:236px;height:54px;border:3px solid rgba(31,31,77,.22);border-radius:8px;background:repeating-linear-gradient(90deg,rgba(31,31,77,.18) 0 2px,transparent 2px 17px),linear-gradient(135deg,rgba(247,212,0,.72),rgba(255,255,255,.62));clip-path:none;opacity:1;transform:rotate(-16deg);box-shadow:0 14px 26px rgba(31,31,77,.1)}
+.payment-page::after{content:"";position:absolute;right:-64px;bottom:80px;width:220px;height:220px;background:linear-gradient(135deg,rgba(229,57,53,.16),rgba(0,166,166,.18));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(14deg)}
+.payment-decor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.payment-decor span{position:absolute;display:block}
+.payment-decor .star{width:58px;height:58px;background:var(--yellow);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 56%,79% 91%,50% 70%,21% 91%,32% 56%,2% 35%,39% 35%);filter:drop-shadow(0 10px 15px rgba(31,31,77,.14))}
+.payment-decor .star.one{left:16%;top:40px;transform:rotate(16deg)}
+.payment-decor .star.two{right:16%;top:178px;transform:scale(.72) rotate(-18deg)}
+.payment-decor .ticket{right:7%;bottom:170px;width:124px;height:58px;border-radius:8px;background:linear-gradient(135deg,var(--red),#ff6b35);box-shadow:0 14px 24px rgba(31,31,77,.12);transform:rotate(13deg)}
+.payment-decor .ticket::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(255,255,255,.7);border-radius:6px}
+.payment-intro{position:relative;z-index:1;text-align:center;max-width:850px;margin:0 auto 34px;padding:26px 20px 10px}
+.payment-intro::before{content:"";position:absolute;left:50%;top:0;width:min(660px,92vw);height:100%;border-radius:8px;background:rgba(255,255,255,.62);box-shadow:0 18px 42px rgba(31,31,77,.08);transform:translateX(-50%);z-index:-1}
+.payment-intro h2{font-size:clamp(2.1rem,5vw,3.35rem);margin-bottom:12px;color:var(--navy);line-height:1;letter-spacing:0}
+.payment-intro h2::after{content:"";display:block;width:188px;height:9px;margin:16px auto 0;border-radius:8px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--teal),#6a4cff)}
+.payment-intro p{line-height:1.65;color:#333;font-size:1.05rem}
+.payment-wrap{z-index:1}
+.summary,.pay-form{padding:34px 24px 24px;border:1px solid rgba(31,31,77,.1)}
+.summary::before,.pay-form::before{height:11px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--teal),#6a4cff)}
+.summary::after,.pay-form::after{content:"";position:absolute;right:18px;top:22px;width:52px;height:52px;border-radius:8px;background:rgba(247,212,0,.18);box-shadow:-20px 30px 0 rgba(0,166,166,.12),-50px 6px 0 rgba(229,57,53,.1);transform:rotate(12deg)}
+.summary h2,.pay-form h2{position:relative;z-index:1;margin-bottom:18px;padding-right:62px}
+.summary h2::after,.pay-form h2::after{content:"";position:absolute;left:0;bottom:-9px;width:70px;height:5px;border-radius:8px;background:var(--red)}
+.product-preview{position:relative;z-index:1;margin:24px 0 18px;padding:14px;border:1px solid rgba(31,31,77,.09);border-radius:8px;background:linear-gradient(135deg,#fff,#fff9db)}
+.pill-row,.safe-note,form{position:relative;z-index:1}
+.pill{box-shadow:inset 0 -3px 0 rgba(247,212,0,.35)}
+input,textarea,select{transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,166,166,.14)}
+.method-grid label{transition:.2s;box-shadow:inset 0 -3px 0 rgba(247,212,0,.24)}
+.method-grid label:hover{transform:translateY(-2px);border-color:var(--teal)}
+.btn{background:linear-gradient(90deg,var(--red),#ff6b35);box-shadow:0 10px 18px rgba(229,57,53,.24)}
+.btn.secondary{background:linear-gradient(90deg,var(--navy),#313184);box-shadow:0 10px 18px rgba(31,31,77,.22)}
+
+</style>
+<link rel="stylesheet" href="assets/site-enhancements.css">
+<link rel="stylesheet" href="assets/cart.css">
+</head>
+<body>
+<header>
+<div class="header-tools" aria-hidden="true">
+<img src="assets/decor/header-colored-pencils.png" alt="">
+<img src="assets/decor/header-glue-stick.png" alt="">
+<img src="assets/decor/header-pelikan.png" alt="">
+<img src="assets/decor/header-marker.png" alt="">
+</div>
+<div class="brand-lockup">
+<img class="brand-logo" src="sotsan-logo-transparent.png" alt="Distribuidora Sotsan S.A. Logo">
+<div class="brand-text">
+<h1>Distribuidora Sotsan S.A.</h1>
+<p>Todo en útiles y equipo de oficina</p>
+</div>
+</div>
+</header>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="productos.html" >Productos</a>
+<a href="pago.html" class="active">Pago</a>
+<a href="carrito.html" class="cart-link">Carrito <span class="cart-count" data-cart-count>0</span></a>
+<a href="contacto.html">Contacto</a>
+</nav>
+<main class="payment-page">
+<div class="payment-decor" aria-hidden="true">
+<span class="star one"></span>
+<span class="star two"></span>
+<span class="ticket"></span>
+</div>
+<section class="payment-intro">
+<h2>Pago y Pedido</h2>
+<p>Coordine su compra, cantidad, domicilio y método de pago preferido con atención directa de Distribuidora Sotsan S.A.</p>
+</section>
+<section class="payment-wrap">
+<aside class="summary">
+<h2>Resumen del pedido</h2>
+<div class="product-preview">
+<img data-product-image src="assets/products/6932149412335.jpg" alt="Producto seleccionado">
+<div>
+<h3 data-product-name>Producto por confirmar</h3>
+<p><strong>SKU:</strong> <span data-product-sku>Indique en el mensaje</span></p>
+<p><strong>Categoría:</strong> <span data-product-category>General</span></p>
+</div>
+</div>
+<div class="pill-row">
+<span class="pill">Domicilio disponible</span>
+<span class="pill">Cotización previa</span>
+<span class="pill">Atención directa</span>
+</div>
+<p class="safe-note">Esta página no solicita datos de tarjeta. Use el formulario para coordinar cantidad, domicilio y método de pago preferido con Distribuidora Sotsan S.A.</p>
+</aside>
+<section class="pay-form">
+<h2>Solicitud de pago</h2>
+<form name="solicitud-pago" method="POST" action="gracias.html" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="solicitud-pago">
+<input type="hidden" name="subject" value="Nueva solicitud de pago - Distribuidora Sotsan S.A.">
+<input type="hidden" name="producto" data-field-product>
+<input type="hidden" name="sku" data-field-sku>
+<input type="hidden" name="categoria" data-field-category>
+<p class="hidden-field"><label>No llenar este campo <input name="bot-field"></label></p>
+<label for="customer-name">Nombre</label>
+<input id="customer-name" name="nombre" type="text" placeholder="Su nombre" required>
+<label for="customer-phone">Teléfono o WhatsApp</label>
+<input id="customer-phone" name="telefono" type="tel" placeholder="Número de contacto" required>
+<label for="customer-email">Correo</label>
+<input id="customer-email" name="correo" type="email" placeholder="correo@ejemplo.com" required>
+<label for="quantity">Cantidad</label>
+<input id="quantity" name="cantidad" type="number" min="1" value="1" required>
+<label>Método de pago preferido</label>
+<div class="method-grid">
+<label><input type="radio" name="metodo_pago" value="Pago contra entrega" checked> Pago contra entrega</label>
+<label><input type="radio" name="metodo_pago" value="Transferencia/Yappy"> Transferencia / Yappy</label>
+<label><input type="radio" name="metodo_pago" value="Cotización antes de pagar"> Cotización antes de pagar</label>
+</div>
+<label for="delivery">Entrega</label>
+<select id="delivery" name="entrega">
+<option>Domicilio</option>
+<option>Retiro / coordinar</option>
+<option>Confirmar por WhatsApp</option>
+</select>
+<label for="address">Dirección o notas de entrega</label>
+<textarea id="address" name="direccion_notas" placeholder="Escriba dirección, productos adicionales o instrucciones"></textarea>
+<div class="form-actions">
+<button class="btn" type="submit">Enviar solicitud</button>
+<a class="btn secondary" href="contacto.html">Contactar primero</a>
+<a class="btn secondary" data-whatsapp href="https://wa.me/50766117185" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+</div>
+</form>
+</section>
+</section>
+</main>
+<footer><p>Distribuidora Sotsan S.A. | Suministros de calidad para trabajar y estudiar</p></footer>
+<script>
+const params = new URLSearchParams(window.location.search);
+const productName = params.get('name') || 'Producto por confirmar';
+const sku = params.get('sku') || 'Indique en el mensaje';
+const category = params.get('category') || 'General';
+const image = params.get('image') || '6932149412335.jpg';
+
+document.querySelector('[data-product-name]').textContent = productName;
+document.querySelector('[data-product-sku]').textContent = sku;
+document.querySelector('[data-product-category]').textContent = category;
+document.querySelector('[data-product-image]').src = `assets/products/${image}`;
+document.querySelector('[data-product-image]').alt = productName;
+document.querySelector('[data-field-product]').value = productName;
+document.querySelector('[data-field-sku]').value = sku;
+document.querySelector('[data-field-category]').value = category;
+
+function updateWhatsApp(){
+const quantity = document.querySelector('#quantity').value || '1';
+const delivery = document.querySelector('#delivery').value;
+const address = document.querySelector('#address').value;
+const method = document.querySelector('input[name="metodo_pago"]:checked')?.value || 'Pago por coordinar';
+const rawMessage = `Hola, quiero solicitar este pedido:
+Producto: ${productName}
+SKU: ${sku}
+Categoría: ${category}
+Cantidad: ${quantity}
+Entrega: ${delivery}
+Método de pago: ${method}
+Notas: ${address}`;
+document.querySelector('[data-whatsapp]').href = `https://wa.me/50766117185?text=${encodeURIComponent(rawMessage)}`;
+}
+document.querySelectorAll('input, textarea, select').forEach(field => field.addEventListener('input', updateWhatsApp));
+document.querySelectorAll('input[name="metodo_pago"]').forEach(field => field.addEventListener('change', updateWhatsApp));
+updateWhatsApp();
+</script>
+<script src="assets/cart.js"></script>
+</body>
+</html>

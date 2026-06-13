@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud enviada | Distribuidora Sotsan S.A.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff9df;color:#222;min-height:100vh}
+header{position:relative;z-index:5;overflow:hidden;padding:24px 20px 30px;text-align:center;background:linear-gradient(135deg,#fff25d 0%,#ffd600 31%,#ff6b35 32%,#ff6b35 39%,#1f1f4d 40%,#1f1f4d 48%,#00a6a6 49%,#00a6a6 57%,#ffd600 58%,#fff176 100%);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 26%,rgba(255,255,255,.42) 0 8px,transparent 9px),radial-gradient(circle at 86% 30%,rgba(255,255,255,.34) 0 7px,transparent 8px),radial-gradient(circle at 24% 78%,rgba(255,255,255,.3) 0 6px,transparent 7px),radial-gradient(circle at 74% 76%,rgba(255,255,255,.32) 0 8px,transparent 9px);opacity:.85}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#1f1f4d,#e53935)}
+.brand-lockup{position:relative;z-index:2;width:min(790px,100%);margin:auto;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.86);border:2px solid rgba(31,31,77,.16);border-radius:8px;padding:14px 18px;box-shadow:0 16px 36px rgba(31,31,77,.2)}
+.brand-logo{max-width:210px;width:38%;min-width:150px;height:auto;display:block}
+.brand-text{text-align:left}
+.brand-text h1{font-size:clamp(1.55rem,4vw,2.35rem);margin-bottom:6px;color:#161616}
+.brand-text p{font-size:1.02rem;font-weight:bold;color:#c62828}
+nav{background:#1f1f4d;padding:14px;text-align:center;position:relative;box-shadow:0 8px 20px rgba(31,31,77,.18)}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(90deg,#e53935 0 16%,#f7d400 16% 32%,#00a6a6 32% 48%,#ff6b35 48% 64%,#6a4cff 64% 80%,#e53935 80% 100%);background-size:220% 100%;box-shadow:0 5px 14px rgba(31,31,77,.18);animation:colorSlide 7s linear infinite}
+nav a{color:#fff;text-decoration:none;margin:0 16px;font-weight:bold}
+nav a:hover,nav a.active{color:#f7d400}
+@keyframes colorSlide{from{background-position:0 0}to{background-position:220% 0}}
+.thanks-page{position:relative;overflow:hidden;min-height:calc(100vh - 254px);display:grid;place-items:center;padding:92px 20px;background:repeating-linear-gradient(135deg,rgba(247,212,0,.2) 0 14px,transparent 14px 34px),repeating-linear-gradient(45deg,transparent 0 64px,rgba(0,166,166,.1) 64px 70px,transparent 70px 128px),linear-gradient(135deg,#fffceb 0%,#ffe982 24%,#ffd6cb 44%,#dffbff 70%,#f6f0ff 100%)}
+.thanks-page::before{content:"";position:absolute;left:-70px;top:92px;width:280px;height:66px;border:3px solid rgba(31,31,77,.22);border-radius:8px;background:repeating-linear-gradient(90deg,rgba(31,31,77,.18) 0 2px,transparent 2px 17px),linear-gradient(135deg,#f7d400,#fff6a8 44%,#00a6a6);transform:rotate(-16deg);box-shadow:0 16px 26px rgba(31,31,77,.12)}
+.thanks-page::after{content:"";position:absolute;right:-70px;bottom:70px;width:260px;height:260px;background:linear-gradient(135deg,#e53935 0 33%,#f7d400 33% 66%,#00a6a6 66%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(14deg);opacity:.25;box-shadow:-130px 78px 0 -82px rgba(106,76,255,.7),-210px -34px 0 -92px rgba(255,107,53,.7)}
+.spark{position:absolute;width:70px;height:70px;background:#f7d400;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 56%,79% 91%,50% 70%,21% 91%,32% 56%,2% 35%,39% 35%);filter:drop-shadow(0 10px 15px rgba(31,31,77,.14));animation:thanksSparkle 4.8s ease-in-out infinite}
+.spark.one{left:16%;top:72px;transform:rotate(18deg)}
+.spark.two{right:17%;top:132px;transform:scale(.72) rotate(-16deg);background:#e53935}
+.confetti{position:absolute;width:64px;height:16px;border-radius:999px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#6a4cff);box-shadow:34px 24px 0 -5px #ff6b35,-28px -18px 0 -6px #00a6a6;opacity:.78;animation:thanksFloat 6s ease-in-out infinite}
+.confetti.one{left:8%;bottom:130px;transform:rotate(14deg)}
+.confetti.two{right:9%;bottom:200px;transform:rotate(-12deg);animation-delay:1.2s}
+.thanks-card{position:relative;z-index:1;width:min(760px,100%);padding:48px 30px 42px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,250,225,.96));border:3px solid rgba(255,255,255,.82);border-radius:8px;text-align:center;box-shadow:0 24px 54px rgba(31,31,77,.18),0 0 0 4px rgba(247,212,0,.24);overflow:hidden}
+.thanks-card::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#6a4cff,#ff6b35,#e53935);background-size:240% 100%;animation:thanksStripe 7s linear infinite}
+.thanks-card::after{content:"";position:absolute;right:18px;top:28px;width:54px;height:54px;background:#f7d400;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 56%,79% 91%,50% 70%,21% 91%,32% 56%,2% 35%,39% 35%);opacity:.55;filter:drop-shadow(0 8px 10px rgba(31,31,77,.12))}
+.check{width:104px;height:104px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd84d,#f7d400);color:#1f1f4d;font-size:4.2rem;line-height:1;font-weight:900;box-shadow:0 16px 30px rgba(247,212,0,.32),inset 0 -8px 0 rgba(229,57,53,.18);border:7px solid #fff}
+h2{font-size:clamp(2.1rem,5vw,3.2rem);color:#1f1f4d;margin-bottom:12px;line-height:1}
+p{line-height:1.65;color:#333;font-size:1.06rem}
+.contact-line{margin:18px auto 24px;font-weight:bold;color:#1f1f4d}
+.contact-line span{color:#e53935}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;border:0;cursor:pointer;background:linear-gradient(90deg,#e53935,#ff6b35);color:#fff;padding:14px 24px;border-radius:8px;text-decoration:none;font-weight:bold;transition:.2s;box-shadow:0 10px 18px rgba(229,57,53,.24)}
+.btn.secondary{background:#1f1f4d;box-shadow:0 10px 18px rgba(31,31,77,.2)}
+.btn.whatsapp{background:#00a6a6;box-shadow:0 10px 18px rgba(0,166,166,.22)}
+.btn:hover{transform:translateY(-2px)}
+footer{background:#1f1f4d;color:#fff;text-align:center;padding:24px}
+@keyframes thanksStripe{from{background-position:0 0}to{background-position:240% 0}}
+@keyframes thanksSparkle{0%,100%{transform:translateY(0) rotate(-8deg) scale(.94)}50%{transform:translateY(-12px) rotate(10deg) scale(1.06)}}
+@keyframes thanksFloat{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+@media(max-width:520px){
+.brand-lockup{display:block}
+.brand-logo{width:200px;min-width:0;margin:0 auto 10px}
+.brand-text{text-align:center}
+nav a{display:inline-block;margin:6px 10px}
+.thanks-card{padding:36px 20px}
+.confetti{display:none}
+}
+</style>
+<link rel="stylesheet" href="assets/site-enhancements.css">
+<link rel="stylesheet" href="assets/cart.css">
+</head>
+<body>
+<header>
+<div class="brand-lockup">
+<img class="brand-logo" src="sotsan-logo-transparent.png" alt="Distribuidora Sotsan S.A. Logo">
+<div class="brand-text">
+<h1>Distribuidora Sotsan S.A.</h1>
+<p>Todo en útiles y equipo de oficina</p>
+</div>
+</div>
+</header>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="productos.html">Productos</a>
+<a href="carrito.html">Carrito <span class="cart-count" data-cart-count>0</span></a>
+<a href="contacto.html">Contacto</a>
+</nav>
+<main class="thanks-page">
+<span class="spark one" aria-hidden="true"></span>
+<span class="spark two" aria-hidden="true"></span>
+<span class="confetti one" aria-hidden="true"></span>
+<span class="confetti two" aria-hidden="true"></span>
+<section class="thanks-card">
+<div class="check" aria-hidden="true">&#128522;</div>
+<h2>Solicitud enviada</h2>
+<p>Gracias por contactarnos. Recibimos su solicitud y nos comunicaremos para confirmar productos, disponibilidad, domicilio y cotización.</p>
+<p class="contact-line">Tel. <span>260-0661 / 236-3739</span> | Cel. <span>6611-7185</span></p>
+<div class="actions">
+<a class="btn" href="index.html">Volver al inicio</a>
+<a class="btn secondary" href="productos.html">Ver productos</a>
+<a class="btn whatsapp" href="https://wa.me/50766117185">WhatsApp</a>
+</div>
+</section>
+</main>
+<footer>
+<p>Distribuidora Sotsan S.A. | Suministros de calidad para trabajar y estudiar</p>
+</footer>
+<script src="assets/cart.js"></script>
+</body>
+</html>

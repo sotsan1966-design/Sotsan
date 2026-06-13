@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de Dueños | Distribuidora Sotsan S.A.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1f1f4d;--yellow:#f7d400;--red:#e53935;--teal:#00a6a6;--ink:#202033}
+body{font-family:Arial,sans-serif;color:var(--ink);min-height:100vh;background:linear-gradient(135deg,#fffceb 0%,#fff4b8 28%,#e9fbff 62%,#fff1f1 100%)}
+header{position:relative;overflow:hidden;padding:26px 18px 32px;text-align:center;background:linear-gradient(135deg,#fff7a6 0%,#ffd84d 24%,#ff9f6e 44%,#8ff3e8 66%,#b8a8ff 84%,#fff176 100%);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.42),transparent 38%,rgba(255,255,255,.3))}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#e53935,#f7d400,#00a6a6,#6a4cff,#ff6b35)}
+.brand-lockup{position:relative;z-index:1;width:min(820px,100%);margin:auto;display:flex;align-items:center;justify-content:center;gap:18px;background:rgba(255,255,255,.88);border:2px solid rgba(31,31,77,.16);border-radius:8px;padding:14px 18px;box-shadow:0 16px 36px rgba(31,31,77,.2)}
+.brand-logo{max-width:190px;width:34%;min-width:140px;height:auto;display:block}
+.brand-text{text-align:left}
+.brand-text h1{font-size:clamp(1.55rem,4vw,2.35rem);margin-bottom:6px;color:#161616}
+.brand-text p{font-size:1rem;font-weight:bold;color:#c62828}
+nav{background:var(--navy);padding:14px;text-align:center;box-shadow:0 8px 20px rgba(31,31,77,.18)}
+nav a,nav button{color:#fff;background:transparent;border:0;text-decoration:none;margin:6px 12px;font-weight:bold;font:inherit;cursor:pointer}
+nav a:hover,nav button:hover{color:var(--yellow)}
+.admin-shell{position:relative;overflow:hidden;padding:60px 18px}
+.admin-shell::before{content:"";position:absolute;left:-52px;top:88px;width:230px;height:54px;border:3px solid rgba(31,31,77,.2);border-radius:8px;background:linear-gradient(135deg,rgba(247,212,0,.75),rgba(255,255,255,.65));transform:rotate(-14deg)}
+.admin-shell::after{content:"";position:absolute;right:-62px;bottom:80px;width:210px;height:210px;background:linear-gradient(135deg,rgba(229,57,53,.16),rgba(0,166,166,.18));clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:rotate(14deg)}
+.login-card,.dashboard{position:relative;z-index:1;width:min(1120px,100%);margin:auto}
+.login-card{max-width:520px;background:#fff;border:1px solid rgba(31,31,77,.12);border-radius:8px;padding:30px;box-shadow:0 18px 42px rgba(31,31,77,.14)}
+.login-card h2,.dashboard-title h2{color:var(--navy);font-size:clamp(2rem,4vw,3rem);line-height:1;margin-bottom:12px}
+.login-card p,.dashboard-title p{line-height:1.55;color:#444}
+.login-card h2::after,.dashboard-title h2::after{content:"";display:block;width:150px;height:8px;margin:14px 0 0;border-radius:8px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--teal),#6a4cff)}
+.login-form,.product-form{display:grid;gap:14px;margin-top:22px}
+label{font-weight:bold;color:var(--navy)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px rgba(0,166,166,.14)}
+.btn{border:0;border-radius:8px;padding:13px 18px;background:linear-gradient(90deg,var(--red),#ff6b35);color:#fff;font-weight:bold;cursor:pointer;box-shadow:0 10px 18px rgba(229,57,53,.22)}
+.btn.secondary{background:linear-gradient(90deg,var(--navy),#313184)}
+.btn.soft{background:#fff;color:var(--navy);border:1px solid rgba(31,31,77,.18);box-shadow:none}
+.btn:hover{transform:translateY(-1px)}
+.dashboard{display:none}
+.dashboard.show{display:block}
+.dashboard-title{max-width:820px;margin:0 auto 26px;text-align:center;background:rgba(255,255,255,.72);border-radius:8px;padding:24px;box-shadow:0 18px 42px rgba(31,31,77,.08)}
+.dashboard-title h2::after{margin-left:auto;margin-right:auto}
+.admin-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:22px;align-items:start}
+.panel{position:relative;overflow:hidden;background:#fff;border:1px solid rgba(31,31,77,.1);border-radius:8px;box-shadow:0 18px 38px rgba(31,31,77,.12);padding:28px 22px 22px}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--teal),#6a4cff)}
+.panel h3{color:var(--navy);margin:4px 0 16px;font-size:1.45rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.image-preview{min-height:150px;border:2px dashed rgba(31,31,77,.18);border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#fff9d9);overflow:hidden}
+.image-preview img{max-width:100%;max-height:190px;object-fit:contain;display:block}
+.form-actions,.toolbar{display:flex;gap:10px;flex-wrap:wrap}
+.toolbar{margin-bottom:14px}
+.product-list{display:grid;gap:12px;max-height:640px;overflow:auto;padding-right:4px}
+.admin-product{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center;border:1px solid rgba(31,31,77,.1);border-radius:8px;padding:12px;background:linear-gradient(135deg,#fff,#fffdf0)}
+.admin-product img{width:86px;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #eee;padding:6px}
+.admin-product h4{color:var(--navy);margin-bottom:5px}
+.admin-product p{color:#555;line-height:1.45;font-size:.94rem}
+.admin-product .price{color:var(--red);font-weight:900}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row-actions button{border:0;border-radius:8px;padding:8px 10px;font-weight:bold;cursor:pointer}
+.edit-btn{background:#e9fbff;color:var(--navy)}
+.delete-btn{background:#fff1f1;color:#c62828}
+.status{margin-top:12px;color:var(--navy);font-weight:bold;min-height:22px}
+.notice{margin-top:16px;padding:12px 14px;border-left:6px solid var(--yellow);background:#fff8cf;border-radius:8px;color:#333;line-height:1.5}
+.hidden{display:none!important}
+@media(max-width:860px){.admin-grid{grid-template-columns:1fr}.brand-lockup{display:block}.brand-logo{width:190px;min-width:0;margin:0 auto 10px}.brand-text{text-align:center}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand-lockup">
+<img class="brand-logo" src="sotsan-logo-transparent.png" alt="Distribuidora Sotsan S.A. Logo">
+<div class="brand-text">
+<h1>Distribuidora Sotsan S.A.</h1>
+<p>Panel de dueños</p>
+</div>
+</div>
+</header>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="productos.html">Ver catálogo</a>
+<button type="button" data-logout class="hidden">Cerrar sesión</button>
+</nav>
+<main class="admin-shell">
+<section class="login-card" data-login-card>
+<h2>Acceso de Dueños</h2>
+<p>Entre con la clave del negocio. La clave se valida en el servidor de Netlify, no dentro de la página.</p>
+<form class="login-form" data-login-form>
+<label for="admin-password">Clave</label>
+<input id="admin-password" type="password" autocomplete="current-password" required>
+<button class="btn" type="submit">Entrar al panel</button>
+<p class="status" data-login-status></p>
+</form>
+</section>
+<section class="dashboard" data-dashboard>
+<div class="dashboard-title">
+<h2>Administrar Catálogo</h2>
+<p>Agregue productos nuevos o escriba un SKU existente para actualizar su nombre, precio, categoría o imagen.</p>
+</div>
+<div class="admin-grid">
+<section class="panel">
+<h3 data-form-title>Nuevo producto</h3>
+<form class="product-form" data-product-form>
+<input type="hidden" name="id">
+<div class="form-row">
+<div>
+<label for="product-name">Nombre del producto</label>
+<input id="product-name" name="name" required placeholder="Ej. Cuaderno escolar">
+</div>
+<div>
+<label for="product-sku">SKU</label>
+<input id="product-sku" name="sku" required placeholder="Ej. 7453010000000">
+</div>
+</div>
+<div class="form-row">
+<div>
+<label for="product-category">Categoría</label>
+<select id="product-category" name="category">
+<option>Útiles Escolares</option>
+<option>Artículos de Oficina</option>
+<option>Papelería</option>
+<option>Tecnología</option>
+<option>Limpieza y Cafetería</option>
+</select>
+</div>
+<div>
+<label for="product-price">Precio</label>
+<input id="product-price" name="price" inputmode="decimal" placeholder="Ej. 2.50">
+</div>
+</div>
+<label for="product-image">Imagen desde la computadora</label>
+<input id="product-image" name="imageFile" type="file" accept="image/*">
+<label for="product-image-url">O imagen por enlace/ruta</label>
+<input id="product-image-url" name="imageUrl" placeholder="Ej. assets/products/producto.jpg">
+<div class="image-preview" data-image-preview>
+<span>Vista previa</span>
+</div>
+<label for="product-notes">Notas internas</label>
+<textarea id="product-notes" name="notes" placeholder="Opcional"></textarea>
+<div class="form-actions">
+<button class="btn" type="submit">Guardar producto</button>
+<button class="btn soft" type="button" data-reset-form>Limpiar</button>
+</div>
+<p class="status" data-save-status></p>
+</form>
+</section>
+<section class="panel">
+<h3>Productos guardados por dueños</h3>
+<div class="toolbar">
+<button class="btn secondary" type="button" data-export>Exportar respaldo</button>
+<label class="btn soft" for="import-file">Importar respaldo</label>
+<input class="hidden" id="import-file" type="file" accept="application/json" data-import>
+</div>
+<div class="product-list" data-product-list></div>
+<p class="notice">Los cambios guardados aquí se almacenan en Netlify y se publican para los clientes del catálogo. Este panel funciona cuando el sitio está publicado, no desde un archivo local.</p>
+</section>
+</div>
+</section>
+</main>
+<script>
+(function(){
+const API_READY = window.location.protocol !== 'file:';
+const loginCard = document.querySelector('[data-login-card]');
+const dashboard = document.querySelector('[data-dashboard]');
+const logoutButton = document.querySelector('[data-logout]');
+const loginStatus = document.querySelector('[data-login-status]');
+const saveStatus = document.querySelector('[data-save-status]');
+const productForm = document.querySelector('[data-product-form]');
+const productList = document.querySelector('[data-product-list]');
+const imagePreview = document.querySelector('[data-image-preview]');
+const formTitle = document.querySelector('[data-form-title]');
+let pendingImageData = '';
+let productsCache = [];
+
+function readProducts(){
+return productsCache;
+}
+
+async function requestApi(name, options = {}){
+if(!API_READY){
+throw new Error('Abra esta página desde el sitio publicado en Netlify para usar el login real.');
+}
+const response = await fetch(`/api/${name}`, {
+credentials: 'include',
+headers: {
+'Content-Type': 'application/json',
+...(options.headers || {})
+},
+...options
+});
+const data = await response.json().catch(() => ({}));
+if(!response.ok){
+throw new Error(data.message || 'No se pudo completar la solicitud.');
+}
+return data;
+}
+
+async function writeProducts(products){
+const data = await requestApi('products-admin', {
+method: 'PUT',
+body: JSON.stringify({products})
+});
+productsCache = Array.isArray(data.products) ? data.products : products;
+}
+
+function revealDashboard(){
+loginCard.classList.add('hidden');
+dashboard.classList.add('show');
+logoutButton.classList.remove('hidden');
+renderProducts();
+}
+
+function showLogin(){
+loginCard.classList.remove('hidden');
+dashboard.classList.remove('show');
+logoutButton.classList.add('hidden');
+}
+
+async function loadProducts(){
+saveStatus.textContent = 'Cargando productos...';
+const data = await requestApi('products-admin');
+productsCache = Array.isArray(data.products) ? data.products : [];
+renderProducts();
+saveStatus.textContent = '';
+}
+
+async function openDashboard(){
+revealDashboard();
+try{
+await loadProducts();
+}catch(error){
+showLogin();
+loginStatus.textContent = error.message;
+}
+}
+
+function formatPrice(value){
+const number = Number(String(value || '').replace(',', '.'));
+return Number.isFinite(number) && number > 0 ? `B/. ${number.toFixed(2)}` : 'Precio por confirmar';
+}
+
+function imageSource(product){
+return product.imageData || product.imageUrl || 'assets/decor/header-colored-pencils.png';
+}
+
+function renderPreview(src){
+imagePreview.innerHTML = src ? `<img src="${src}" alt="Vista previa del producto">` : '<span>Vista previa</span>';
+}
+
+function escapeHtml(value){
+return String(value || '')
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;')
+.replace(/'/g, '&#039;');
+}
+
+function renderProducts(){
+const products = readProducts();
+productList.innerHTML = products.length ? products.map(product => `
+<article class="admin-product">
+<img src="${escapeHtml(imageSource(product))}" alt="${escapeHtml(product.name)}">
+<div>
+<h4>${escapeHtml(product.name)}</h4>
+<p><strong>SKU:</strong> ${escapeHtml(product.sku)}</p>
+<p><strong>Categoría:</strong> ${escapeHtml(product.category)}</p>
+<p class="price">${formatPrice(product.price)}</p>
+<div class="row-actions">
+<button class="edit-btn" type="button" data-edit="${escapeHtml(product.id)}">Editar</button>
+<button class="delete-btn" type="button" data-delete="${escapeHtml(product.id)}">Eliminar</button>
+</div>
+</div>
+</article>
+`).join('') : '<p class="notice">Todavía no hay productos guardados desde el panel.</p>';
+}
+
+function resetForm(){
+productForm.reset();
+productForm.elements.id.value = '';
+pendingImageData = '';
+formTitle.textContent = 'Nuevo producto';
+renderPreview('');
+saveStatus.textContent = '';
+}
+
+function normalizePrice(value){
+return String(value || '').replace(',', '.').trim();
+}
+
+function resizeImage(file){
+return new Promise((resolve,reject) => {
+const reader = new FileReader();
+reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+reader.onload = () => {
+const image = new Image();
+image.onerror = () => reject(new Error('No se pudo preparar la imagen.'));
+image.onload = () => {
+const max = 720;
+const scale = Math.min(1, max / Math.max(image.width, image.height));
+const canvas = document.createElement('canvas');
+canvas.width = Math.round(image.width * scale);
+canvas.height = Math.round(image.height * scale);
+const context = canvas.getContext('2d');
+context.drawImage(image, 0, 0, canvas.width, canvas.height);
+resolve(canvas.toDataURL('image/jpeg', .82));
+};
+image.src = reader.result;
+};
+reader.readAsDataURL(file);
+});
+}
+
+document.querySelector('[data-login-form]').addEventListener('submit', async event => {
+event.preventDefault();
+const password = document.querySelector('#admin-password').value;
+loginStatus.textContent = 'Verificando...';
+try{
+await requestApi('login', {
+method: 'POST',
+body: JSON.stringify({password})
+});
+loginStatus.textContent = '';
+await openDashboard();
+}catch(error){
+loginStatus.textContent = error.message;
+}
+});
+
+logoutButton.addEventListener('click', async () => {
+try{
+await requestApi('logout', {method: 'POST'});
+}catch(error){
+}
+productsCache = [];
+showLogin();
+});
+
+productForm.imageFile.addEventListener('change', async event => {
+const file = event.target.files && event.target.files[0];
+if(!file){
+pendingImageData = '';
+return;
+}
+saveStatus.textContent = 'Preparando imagen...';
+try{
+pendingImageData = await resizeImage(file);
+renderPreview(pendingImageData);
+saveStatus.textContent = 'Imagen lista.';
+}catch(error){
+saveStatus.textContent = error.message;
+}
+});
+
+productForm.imageUrl.addEventListener('input', event => {
+if(!pendingImageData){
+renderPreview(event.target.value.trim());
+}
+});
+
+productForm.addEventListener('submit', async event => {
+event.preventDefault();
+const form = new FormData(productForm);
+const products = readProducts();
+const id = form.get('id') || `owner-${Date.now()}`;
+const existing = products.find(product => product.id === id);
+const product = {
+id,
+name: String(form.get('name') || '').trim(),
+sku: String(form.get('sku') || '').trim(),
+category: String(form.get('category') || 'Artículos de Oficina').trim(),
+price: normalizePrice(form.get('price')),
+imageUrl: String(form.get('imageUrl') || '').trim(),
+imageData: pendingImageData || (existing && existing.imageData) || '',
+notes: String(form.get('notes') || '').trim(),
+updatedAt: new Date().toISOString()
+};
+if(!product.name || !product.sku){
+saveStatus.textContent = 'Complete nombre y SKU.';
+return;
+}
+const next = products.filter(item => item.id !== id);
+next.unshift(product);
+saveStatus.textContent = 'Guardando en Netlify...';
+try{
+await writeProducts(next);
+saveStatus.textContent = 'Producto guardado.';
+resetForm();
+renderProducts();
+}catch(error){
+saveStatus.textContent = error.message;
+}
+});
+
+document.querySelector('[data-reset-form]').addEventListener('click', resetForm);
+
+productList.addEventListener('click', event => {
+const edit = event.target.closest('[data-edit]');
+const remove = event.target.closest('[data-delete]');
+const products = readProducts();
+if(edit){
+const product = products.find(item => item.id === edit.dataset.edit);
+if(!product){
+return;
+}
+productForm.elements.id.value = product.id;
+productForm.elements.name.value = product.name;
+productForm.elements.sku.value = product.sku;
+productForm.elements.category.value = product.category;
+productForm.elements.price.value = product.price || '';
+productForm.elements.imageUrl.value = product.imageUrl || '';
+productForm.elements.notes.value = product.notes || '';
+pendingImageData = product.imageData || '';
+formTitle.textContent = 'Editar producto';
+renderPreview(imageSource(product));
+window.scrollTo({top:0,behavior:'smooth'});
+}
+if(remove){
+(async () => {
+saveStatus.textContent = 'Eliminando producto...';
+try{
+await writeProducts(products.filter(item => item.id !== remove.dataset.delete));
+saveStatus.textContent = 'Producto eliminado.';
+renderProducts();
+}catch(error){
+saveStatus.textContent = error.message;
+}
+})();
+}
+});
+
+document.querySelector('[data-export]').addEventListener('click', () => {
+const blob = new Blob([JSON.stringify(readProducts(), null, 2)], {type:'application/json'});
+const link = document.createElement('a');
+link.href = URL.createObjectURL(blob);
+link.download = 'sotsan-productos-admin.json';
+link.click();
+URL.revokeObjectURL(link.href);
+});
+
+document.querySelector('[data-import]').addEventListener('change', event => {
+const file = event.target.files && event.target.files[0];
+if(!file){
+return;
+}
+const reader = new FileReader();
+reader.onload = () => {
+try{
+const products = JSON.parse(reader.result);
+if(!Array.isArray(products)){
+throw new Error('Formato inválido.');
+}
+writeProducts(products).then(() => {
+renderProducts();
+saveStatus.textContent = 'Respaldo importado.';
+}).catch(error => {
+saveStatus.textContent = error.message;
+});
+}catch(error){
+alert('No se pudo importar el respaldo.');
+}
+};
+reader.readAsText(file);
+});
+
+async function checkSession(){
+if(!API_READY){
+showLogin();
+loginStatus.textContent = 'El login real funciona cuando abra el sitio publicado en Netlify. Desde file:/// no hay servidor seguro.';
+return;
+}
+try{
+const session = await requestApi('session');
+if(session.authenticated){
+await openDashboard();
+}else{
+showLogin();
+}
+}catch(error){
+showLogin();
+loginStatus.textContent = error.message;
+}
+}
+
+checkSession();
+})();
+</script>
+</body>
+</html>
